@@ -1,0 +1,129 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Premium Pearl/Midnight Palette */
+  --background: oklch(0.99 0.005 240);
+  --foreground: oklch(0.12 0.02 245);
+
+  /* Primary = Signature Emerald (Vibrant & Trustworthy) */
+  --primary: oklch(0.68 0.16 165);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary = Midnight Slate */
+  --secondary: oklch(0.22 0.04 250);
+  --secondary-foreground: oklch(0.98 0.01 240);
+
+  /* Accent = Soft Mint Glass */
+  --accent: oklch(0.96 0.02 165);
+  --accent-foreground: oklch(0.4 0.1 165);
+
+  /* Card & UI */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.02 245);
+  --muted: oklch(0.96 0.01 245);
+  --muted-foreground: oklch(0.5 0.03 245);
+  --border: oklch(0.92 0.01 245);
+  --input: oklch(0.92 0.01 245);
+  --ring: oklch(0.68 0.16 165);
+
+  /* Custom Navy */
+  --navy: oklch(0.15 0.03 250);
+  --navy-foreground: oklch(1 0 0);
+}
+
+.dark {
+  --background: oklch(0.1 0.02 255);
+  --foreground: oklch(0.98 0.01 240);
+  --card: oklch(0.13 0.02 255);
+  --card-foreground: oklch(0.98 0.01 240);
+  --primary: oklch(0.72 0.16 165);
+  --secondary: oklch(0.2 0.04 250);
+  --muted: oklch(0.18 0.02 255);
+  --muted-foreground: oklch(0.65 0.03 240);
+  --border: oklch(0.22 0.03 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    @apply font-plus-jakarta transition-all duration-300;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-sm;
+  }
+  .glass-dark {
+    @apply bg-black/30 backdrop-blur-2xl border border-white/5;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.shimmer {
+   background: linear-gradient(90deg, oklch(0.95 0 0) 25%, oklch(0.9 0 0) 50%, oklch(0.95 0 0) 75%);
+   background-size: 200% 100%;
+   animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

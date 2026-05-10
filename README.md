@@ -69,4 +69,6 @@ npm run dev
 
 ## Links
 
-- Portfolio: [inapp.app/dhirender](https://inapp.app/dhirender)
+- **Live Demo**: [buildathon-gray.vercel.app](https://buildathon-gray.vercel.app/)
+- **Repository**: [github.com/Dhirenderchoudhary/Buildathon](https://github.com/Dhirenderchoudhary/Buildathon)
+- **Portfolio**: [inapp.app/dhirender](https://inapp.app/dhirender)
